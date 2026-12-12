@@ -1,0 +1,61 @@
+{
+  "health_validation": {
+    "corr_with_ebitda": 0.8491882539674974,
+    "n_months": 24,
+    "corr_with_revenue": 0.9296444331083353,
+    "target_met_0.70": true,
+    "note": "Outcome = monthly EBITDA / revenue. EBITDA is itself inside the index, so this is a consistency check, not independent validation."
+  },
+  "anomaly": {
+    "medium_high_all_methods": {
+      "flagged_days": 10,
+      "true_positive_days": 8,
+      "precision": 0.8,
+      "recall": 0.8888888888888888
+    },
+    "medium_high_zscore": {
+      "flagged_days": 10,
+      "true_positive_days": 8,
+      "precision": 0.8,
+      "recall": 0.8888888888888888
+    },
+    "medium_high_isolation_forest": {
+      "flagged_days": 4,
+      "true_positive_days": 2,
+      "precision": 0.5,
+      "recall": 0.2222222222222222
+    },
+    "n_labelled_events": 9,
+    "target_precision_0.75_met": true
+  },
+  "early_warning_30d": {
+    "events": 9,
+    "events_with_prior_warning": 0,
+    "rate": 0.0,
+    "note": "Precursor flags are not guaranteed to be causal; synthetic one-day shocks have no built-in precursors, so a low rate is expected. NOT evidence that the 30-day early-warning objective is achieved."
+  },
+  "forecast": {
+    "finance_mape": 0.028616556382966906,
+    "other_mape": 0.047159252808783816,
+    "finance_target_met": true,
+    "other_target_met": true,
+    "kpis_meeting_target": 0.9523809523809523,
+    "model": "prophet"
+  },
+  "qa_demo_mode": {
+    "questions": 30,
+    "grounded_accuracy": 1.0,
+    "citation_correctness": 1.0,
+    "note": "Deterministic template answers, value-match check. Live LLM answers not evaluated (no API key)."
+  },
+  "rbac_bypass_blocked": {
+    "attempts": 5,
+    "blocked": 5
+  },
+  "summary_structural_rubric": {
+    "score_out_of_5": 5.0,
+    "words": 285,
+    "note": "Automated structural rubric, not a human rating"
+  },
+  "time_reduction": "NOT MEASURED (requires a timed human baseline)"
+}

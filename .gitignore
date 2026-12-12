@@ -1,0 +1,17 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+logs/
+config/users.json
+output/executive_summaries/
+output/board_reports/
+output/board_decks/
+output/drill_downs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

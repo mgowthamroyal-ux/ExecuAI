@@ -1,0 +1,170 @@
+note: 'Demo targets: last full month x seeded stretch factor'
+targets:
+  revenue:
+    quarterly: 2130110350.1856
+    annual: 8520441400.7424
+    monthly: 710036783.3952
+  cogs:
+    quarterly: 735966238.7115
+    annual: 2943864954.846
+    monthly: 245322079.5705
+  gross_margin_pct:
+    quarterly: 72.8624
+    annual: 72.8624
+    monthly: 72.8624
+  opex:
+    quarterly: 306142268.4117
+    annual: 1224569073.6468
+    monthly: 102047422.8039
+  ebitda:
+    quarterly: 586574256.1098
+    annual: 2346297024.4392
+    monthly: 195524752.0366
+  ebitda_margin_pct:
+    quarterly: 42.3231
+    annual: 42.3231
+    monthly: 42.3231
+  cash_balance:
+    quarterly: 2082303721.4904
+    annual: 2082303721.4904
+    monthly: 2082303721.4904
+  accounts_receivable:
+    quarterly: 437050721.8948
+    annual: 437050721.8948
+    monthly: 437050721.8948
+  accounts_payable:
+    quarterly: 396131490.9122
+    annual: 396131490.9122
+    monthly: 396131490.9122
+  dso_days:
+    quarterly: 26.8949
+    annual: 26.8949
+    monthly: 26.8949
+  bookings:
+    quarterly: 3140303980.371
+    annual: 12561215921.484
+    monthly: 1046767993.457
+  pipeline:
+    quarterly: 5919111746.8362
+    annual: 5919111746.8362
+    monthly: 5919111746.8362
+  arr:
+    quarterly: 9417519904.7715
+    annual: 9417519904.7715
+    monthly: 9417519904.7715
+  win_rate_pct:
+    quarterly: 32.0902
+    annual: 32.0902
+    monthly: 32.0902
+  avg_deal_size:
+    quarterly: 5287745.817
+    annual: 5287745.817
+    monthly: 5287745.817
+  churn_arr:
+    quarterly: 122101048.8834
+    annual: 488404195.5336
+    monthly: 40700349.6278
+  deals_won:
+    quarterly: 726.7947
+    annual: 2907.1788
+    monthly: 242.2649
+  marketing_spend:
+    quarterly: 112701629.5704
+    annual: 450806518.2816
+    monthly: 37567209.8568
+  impressions:
+    quarterly: 1538640288.1524
+    annual: 6154561152.6096
+    monthly: 512880096.0508
+  mqls:
+    quarterly: 15436.8459
+    annual: 61747.3836
+    monthly: 5145.6153
+  sqls:
+    quarterly: 6441.6495
+    annual: 25766.598
+    monthly: 2147.2165
+  cac:
+    quarterly: 147755.7123
+    annual: 147755.7123
+    monthly: 147755.7123
+  roas:
+    quarterly: 5.0489
+    annual: 5.0489
+    monthly: 5.0489
+  mql_to_sql_pct:
+    quarterly: 44.0784
+    annual: 44.0784
+    monthly: 44.0784
+  orders:
+    quarterly: 346395.4728
+    annual: 1385581.8912
+    monthly: 115465.1576
+  on_time_delivery_pct:
+    quarterly: 124.7668
+    annual: 124.7668
+    monthly: 124.7668
+  defect_rate_pct:
+    quarterly: 0.8237
+    annual: 0.8237
+    monthly: 0.8237
+  cost_per_unit:
+    quarterly: 396.8786
+    annual: 396.8786
+    monthly: 396.8786
+  capacity_utilisation_pct:
+    quarterly: 114.6303
+    annual: 114.6303
+    monthly: 114.6303
+  units_produced:
+    quarterly: 947560.7382
+    annual: 3790242.9528
+    monthly: 315853.5794
+  headcount:
+    quarterly: 1859.51
+    annual: 1859.51
+    monthly: 1859.51
+  hires:
+    quarterly: 92.7126
+    annual: 370.8504
+    monthly: 30.9042
+  attrition_pct:
+    quarterly: 17.5665
+    annual: 17.5665
+    monthly: 17.5665
+  enps:
+    quarterly: 48.663
+    annual: 48.663
+    monthly: 48.663
+  time_to_hire_days:
+    quarterly: 28.147
+    annual: 28.147
+    monthly: 28.147
+  training_hours:
+    quarterly: 23278.8153
+    annual: 93115.2612
+    monthly: 7759.6051
+  nps:
+    quarterly: 53.1533
+    annual: 53.1533
+    monthly: 53.1533
+  csat:
+    quarterly: 4.4599
+    annual: 4.4599
+    monthly: 4.4599
+  active_customers:
+    quarterly: 20133.0665
+    annual: 20133.0665
+    monthly: 20133.0665
+  churn_pct:
+    quarterly: 4.1379
+    annual: 16.5516
+    monthly: 1.3793
+  support_sla_pct:
+    quarterly: 87.986
+    annual: 87.986
+    monthly: 87.986
+  ltv:
+    quarterly: 1021668.2902
+    annual: 1021668.2902
+    monthly: 1021668.2902

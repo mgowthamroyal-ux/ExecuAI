@@ -1,0 +1,6 @@
+{
+  "events": 9,
+  "events_with_prior_warning": 0,
+  "rate": 0.0,
+  "note": "Precursor flags are not guaranteed to be causal; synthetic one-day shocks have no built-in precursors, so a low rate is expected. NOT evidence that the 30-day early-warning objective is achieved."
+}

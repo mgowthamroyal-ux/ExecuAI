@@ -1,0 +1,7 @@
+{
+  "corr_with_ebitda": 0.8491882539674975,
+  "n_months": 24,
+  "corr_with_revenue": 0.9296444331083357,
+  "target_met_0.70": true,
+  "note": "Outcome = monthly EBITDA / revenue. EBITDA is itself inside the index, so this is a consistency check, not independent validation."
+}

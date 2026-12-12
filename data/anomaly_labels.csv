@@ -1,0 +1,10 @@
+date,table,kpi,kind
+2025-05-28,finance,revenue,revenue_drop
+2025-08-16,finance,cogs,cogs_spike
+2025-11-04,finance,cash,cash_dip
+2026-01-23,sales,bookings,bookings_drop
+2026-03-24,marketing,marketing_spend,overspend
+2026-06-02,operations,defect_rate_pct,defect_spike
+2026-08-01,operations,on_time_delivery_pct,delivery_collapse
+2026-11-09,hr,attrition_pct,mass_exit
+2026-09-20,customer,nps,nps_crash

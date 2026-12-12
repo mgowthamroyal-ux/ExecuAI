@@ -1,0 +1,802 @@
+metrics:
+- name: revenue
+  display_name: Revenue
+  description: Total recognised revenue
+  sql: SUM(revenue)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: INR
+  target_value: 710036783.3952
+  direction: higher_better
+  owner_domain: finance
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - sales revenue
+  - turnover
+  rollup: sum
+- name: cogs
+  display_name: COGS
+  description: Cost of goods sold
+  sql: SUM(cogs)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: INR
+  target_value: 245322079.5705
+  direction: lower_better
+  owner_domain: finance
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - cost of goods
+  rollup: sum
+- name: gross_margin_pct
+  display_name: Gross Margin %
+  description: (Revenue-COGS)/Revenue
+  sql: 100.0*(SUM(revenue)-SUM(cogs))/NULLIF(SUM(revenue),0)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 72.8624
+  direction: higher_better
+  owner_domain: finance
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - gross margin
+  - margin
+  rollup: ratio
+- name: opex
+  display_name: Operating Expenses
+  description: Operating expenses
+  sql: SUM(opex)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: INR
+  target_value: 102047422.8039
+  direction: lower_better
+  owner_domain: finance
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - operating expense
+  - opex
+  rollup: sum
+- name: ebitda
+  display_name: EBITDA
+  description: Earnings before interest, tax, depreciation, amortisation
+  sql: SUM(ebitda)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: INR
+  target_value: 195524752.0366
+  direction: higher_better
+  owner_domain: finance
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - ebitda
+  - profit
+  rollup: sum
+- name: ebitda_margin_pct
+  display_name: EBITDA Margin %
+  description: EBITDA/Revenue
+  sql: 100.0*SUM(ebitda)/NULLIF(SUM(revenue),0)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 42.3231
+  direction: higher_better
+  owner_domain: finance
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - ebitda margin
+  - profit margin
+  rollup: ratio
+- name: cash_balance
+  display_name: Cash Balance
+  description: Average cash balance
+  sql: AVG(cash)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: INR
+  target_value: 2082303721.4904
+  direction: higher_better
+  owner_domain: finance
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - cash
+  - cash position
+  - runway
+  rollup: avg
+- name: accounts_receivable
+  display_name: Accounts Receivable
+  description: Outstanding receivables
+  sql: AVG(accounts_receivable)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: INR
+  target_value: 437050721.8948
+  direction: lower_better
+  owner_domain: finance
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - receivable
+  rollup: avg
+- name: accounts_payable
+  display_name: Accounts Payable
+  description: Outstanding payables
+  sql: AVG(accounts_payable)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: INR
+  target_value: 396131490.9122
+  direction: lower_better
+  owner_domain: finance
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - payable
+  rollup: avg
+- name: dso_days
+  display_name: Days Sales Outstanding
+  description: Receivables / daily revenue
+  sql: AVG(accounts_receivable)/NULLIF(AVG(revenue),0)
+  table: finance
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: days
+  target_value: 26.8949
+  direction: lower_better
+  owner_domain: finance
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - dso
+  - days sales
+  rollup: ratio
+- name: bookings
+  display_name: Bookings
+  description: New contract value booked
+  sql: SUM(bookings)
+  table: sales
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: INR
+  target_value: 1046767993.457
+  direction: higher_better
+  owner_domain: sales
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - booking
+  rollup: sum
+- name: pipeline
+  display_name: Sales Pipeline
+  description: Open pipeline value
+  sql: AVG(pipeline)
+  table: sales
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: INR
+  target_value: 5919111746.8362
+  direction: higher_better
+  owner_domain: sales
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - pipeline
+  rollup: avg
+- name: arr
+  display_name: ARR
+  description: Annual recurring revenue
+  sql: AVG(arr)
+  table: sales
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: INR
+  target_value: 9417519904.7715
+  direction: higher_better
+  owner_domain: sales
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - arr
+  - recurring revenue
+  rollup: avg
+- name: win_rate_pct
+  display_name: Win Rate %
+  description: Won / closed deals
+  sql: 100.0*SUM(deals_won)/NULLIF(SUM(deals_closed),0)
+  table: sales
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 32.0902
+  direction: higher_better
+  owner_domain: sales
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - win rate
+  rollup: ratio
+- name: avg_deal_size
+  display_name: Average Deal Size
+  description: Bookings per won deal
+  sql: SUM(bookings)/NULLIF(SUM(deals_won),0)
+  table: sales
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: INR
+  target_value: 5287745.817
+  direction: higher_better
+  owner_domain: sales
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - deal size
+  rollup: ratio
+- name: churn_arr
+  display_name: Churned ARR
+  description: ARR lost to churn
+  sql: SUM(churn_arr)
+  table: sales
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: INR
+  target_value: 40700349.6278
+  direction: lower_better
+  owner_domain: sales
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - churned arr
+  rollup: sum
+- name: deals_won
+  display_name: Deals Won
+  description: Number of deals won
+  sql: SUM(deals_won)
+  table: sales
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: count
+  target_value: 242.2649
+  direction: higher_better
+  owner_domain: sales
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - deals won
+  rollup: sum
+- name: marketing_spend
+  display_name: Marketing Spend
+  description: 'Total marketing spend (channel mix: search/social/email/events)'
+  sql: SUM(spend)
+  table: marketing
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  - channel
+  aggregation: sum
+  unit: INR
+  target_value: 37567209.8568
+  direction: lower_better
+  owner_domain: marketing
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - marketing spend
+  - ad spend
+  rollup: sum
+- name: impressions
+  display_name: Impressions
+  description: Ad impressions
+  sql: SUM(impressions)
+  table: marketing
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: count
+  target_value: 512880096.0508
+  direction: higher_better
+  owner_domain: marketing
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - impression
+  rollup: sum
+- name: mqls
+  display_name: MQLs
+  description: Marketing qualified leads
+  sql: SUM(mqls)
+  table: marketing
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: count
+  target_value: 5145.6153
+  direction: higher_better
+  owner_domain: marketing
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - mql
+  rollup: sum
+- name: sqls
+  display_name: SQLs
+  description: Sales qualified leads
+  sql: SUM(sqls)
+  table: marketing
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: count
+  target_value: 2147.2165
+  direction: higher_better
+  owner_domain: marketing
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - sql leads
+  rollup: sum
+- name: cac
+  display_name: Customer Acquisition Cost
+  description: Spend per new customer
+  sql: SUM(spend)/NULLIF(SUM(new_customers),0)
+  table: marketing
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: INR
+  target_value: 147755.7123
+  direction: lower_better
+  owner_domain: marketing
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - cac
+  - acquisition cost
+  rollup: ratio
+- name: roas
+  display_name: ROAS
+  description: Return on ad spend
+  sql: SUM(attributed_revenue)/NULLIF(SUM(spend),0)
+  table: marketing
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: x
+  target_value: 5.0489
+  direction: higher_better
+  owner_domain: marketing
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - roas
+  - return on ad
+  rollup: ratio
+- name: mql_to_sql_pct
+  display_name: MQL to SQL %
+  description: Lead conversion
+  sql: 100.0*SUM(sqls)/NULLIF(SUM(mqls),0)
+  table: marketing
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 44.0784
+  direction: higher_better
+  owner_domain: marketing
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - mql to sql
+  rollup: ratio
+- name: orders
+  display_name: Orders
+  description: Orders fulfilled
+  sql: SUM(orders)
+  table: operations
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: count
+  target_value: 115465.1576
+  direction: higher_better
+  owner_domain: operations
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - orders
+  rollup: sum
+- name: on_time_delivery_pct
+  display_name: On-Time Delivery %
+  description: On-time orders / orders
+  sql: 100.0*SUM(on_time_orders)/NULLIF(SUM(orders),0)
+  table: operations
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 124.7668
+  direction: higher_better
+  owner_domain: operations
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - on-time
+  - on time
+  - delivery
+  rollup: ratio
+- name: defect_rate_pct
+  display_name: Defect Rate %
+  description: Defects / orders
+  sql: 100.0*SUM(defects)/NULLIF(SUM(orders),0)
+  table: operations
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 0.8237
+  direction: lower_better
+  owner_domain: operations
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - defect
+  - quality
+  rollup: ratio
+- name: cost_per_unit
+  display_name: Cost per Unit
+  description: Cost per unit produced
+  sql: SUM(total_cost)/NULLIF(SUM(units),0)
+  table: operations
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: INR
+  target_value: 396.8786
+  direction: lower_better
+  owner_domain: operations
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - cost per unit
+  - unit cost
+  rollup: ratio
+- name: capacity_utilisation_pct
+  display_name: Capacity Utilisation %
+  description: Units / capacity
+  sql: 100.0*SUM(units)/NULLIF(SUM(capacity),0)
+  table: operations
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 114.6303
+  direction: higher_better
+  owner_domain: operations
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - capacity
+  - utilisation
+  rollup: ratio
+- name: units_produced
+  display_name: Units Produced
+  description: Units produced
+  sql: SUM(units)
+  table: operations
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: count
+  target_value: 315853.5794
+  direction: higher_better
+  owner_domain: operations
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - units produced
+  - production
+  rollup: sum
+- name: headcount
+  display_name: Headcount
+  description: Average headcount
+  sql: AVG(headcount)
+  table: hr
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: count
+  target_value: 1859.51
+  direction: higher_better
+  owner_domain: hr
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - headcount
+  - employees
+  rollup: avg
+- name: hires
+  display_name: Hires
+  description: New hires
+  sql: SUM(hires)
+  table: hr
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: count
+  target_value: 30.9042
+  direction: higher_better
+  owner_domain: hr
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - hires
+  - hiring
+  rollup: sum
+- name: attrition_pct
+  display_name: Attrition % (annualised)
+  description: Annualised leavers / headcount
+  sql: 100.0*SUM(leavers)*365.0/NULLIF(AVG(headcount)*COUNT(*),0)
+  table: hr
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  - department
+  aggregation: ratio
+  unit: '%'
+  target_value: 17.5665
+  direction: lower_better
+  owner_domain: hr
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - attrition
+  - turnover
+  - leavers
+  rollup: ratio
+- name: enps
+  display_name: eNPS
+  description: Employee NPS
+  sql: AVG(enps)
+  table: hr
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: score
+  target_value: 48.663
+  direction: higher_better
+  owner_domain: hr
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - enps
+  - employee nps
+  - engagement
+  rollup: avg
+- name: time_to_hire_days
+  display_name: Time to Hire
+  description: Days to fill roles
+  sql: AVG(time_to_hire_days)
+  table: hr
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: days
+  target_value: 28.147
+  direction: lower_better
+  owner_domain: hr
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - time to hire
+  rollup: avg
+- name: training_hours
+  display_name: Training Hours
+  description: Training hours delivered
+  sql: SUM(training_hours)
+  table: hr
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: sum
+  unit: hours
+  target_value: 7759.6051
+  direction: higher_better
+  owner_domain: hr
+  rollup_rule: 'Additive: sum over period; targets scale with period length'
+  aliases:
+  - training
+  rollup: sum
+- name: nps
+  display_name: NPS
+  description: Customer Net Promoter Score
+  sql: AVG(nps)
+  table: customer
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: score
+  target_value: 53.1533
+  direction: higher_better
+  owner_domain: customer
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - nps
+  - net promoter
+  rollup: avg
+- name: csat
+  display_name: CSAT
+  description: Customer satisfaction (1-5)
+  sql: AVG(csat)
+  table: customer
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: score
+  target_value: 4.4599
+  direction: higher_better
+  owner_domain: customer
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - csat
+  - satisfaction
+  rollup: avg
+- name: active_customers
+  display_name: Active Customers
+  description: Average active customers
+  sql: AVG(active_customers)
+  table: customer
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: count
+  target_value: 20133.0665
+  direction: higher_better
+  owner_domain: customer
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - active customers
+  rollup: avg
+- name: churn_pct
+  display_name: Customer Churn %
+  description: Churned / active customers per period
+  sql: 100.0*SUM(churned_customers)/NULLIF(AVG(active_customers),0)
+  table: customer
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: period_ratio
+  unit: '%'
+  target_value: 1.3793
+  direction: lower_better
+  owner_domain: customer
+  rollup_rule: Ratio of aggregates; target scales with period length
+  aliases:
+  - churn
+  - customer churn
+  rollup: period_ratio
+- name: support_sla_pct
+  display_name: Support SLA %
+  description: Tickets resolved within SLA
+  sql: 100.0*SUM(tickets_within_sla)/NULLIF(SUM(tickets),0)
+  table: customer
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: ratio
+  unit: '%'
+  target_value: 87.986
+  direction: higher_better
+  owner_domain: customer
+  rollup_rule: 'Ratio of aggregates: recompute numerator/denominator over the period
+    (never average daily ratios)'
+  aliases:
+  - sla
+  - support
+  rollup: ratio
+- name: ltv
+  display_name: Customer Lifetime Value
+  description: Average LTV
+  sql: AVG(ltv)
+  table: customer
+  dimensions:
+  - month
+  - quarter
+  - weekday
+  aggregation: avg
+  unit: INR
+  target_value: 1021668.2902
+  direction: higher_better
+  owner_domain: customer
+  rollup_rule: 'Level/snapshot: average over period'
+  aliases:
+  - lifetime value
+  - ltv
+  rollup: avg

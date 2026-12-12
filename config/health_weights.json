@@ -1,0 +1,8 @@
+{
+  "finance": 0.25,
+  "sales": 0.2,
+  "marketing": 0.15,
+  "operations": 0.15,
+  "hr": 0.1,
+  "customer": 0.15
+}
